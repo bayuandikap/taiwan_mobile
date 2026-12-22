@@ -123,6 +123,18 @@
             background-color: #45a049;
         }
         
+        .search-bar {
+            margin-bottom: 20px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
         /* 購物車側邊欄 */
         .cart-sidebar {
             position: fixed;
@@ -290,6 +302,10 @@
             </div>
         </div>
         
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="搜尋商品名稱..." oninput="searchProducts(this.value)">
+        </div>
+        
         <div class="loading" id="loading">載入中...</div>
         
         <div class="products-grid" id="productsGrid">
@@ -364,8 +380,9 @@
         // 問題9: 沒有節流的搜尋功能，效能問題
         function searchProducts(keyword) {
             var filteredProducts = [];
+            var lowerKeyword = (keyword || '').toLowerCase();
             for (var i = 0; i < products.length; i++) {
-                if (products[i].name.indexOf(keyword) !== -1) {
+                if (products[i].name.toLowerCase().indexOf(lowerKeyword) !== -1) {
                     filteredProducts.push(products[i]);
                 }
             }
@@ -376,6 +393,11 @@
         function renderFilteredProducts(filteredProducts) {
             var grid = document.getElementById('productsGrid');
             grid.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">沒有符合的商品</p>';
+                return;
+            }
             
             for (var i = 0; i < filteredProducts.length; i++) {
                 var product = filteredProducts[i];
