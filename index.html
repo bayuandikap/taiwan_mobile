@@ -215,6 +215,17 @@
             font-weight: bold;
         }
         
+        .remove-btn {
+            margin-left: 10px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
         .cart-total {
             margin-top: 20px;
             padding-top: 20px;
@@ -415,6 +426,9 @@
         }
         
         function removeFromCart(productId) {
+            if (!confirm('確定要移除此商品嗎？')) {
+                return;
+            }
             for (var i = 0; i < cart.length; i++) {
                 if (cart[i].product.id === productId) {
                     cart.splice(i, 1);
@@ -429,6 +443,11 @@
                 if (cart[i].product.id === productId) {
                     cart[i].quantity += change;
                     if (cart[i].quantity <= 0) {
+                        if (!confirm('確定要移除此商品嗎？')) {
+                            cart[i].quantity = 1;
+                            updateCartDisplay();
+                            return;
+                        }
                         cart.splice(i, 1);
                     }
                     break;
@@ -470,6 +489,7 @@
                                     '<button class="quantity-btn" onclick="updateQuantity(' + item.product.id + ', -1)">-</button>' +
                                     '<span class="quantity-display">' + item.quantity + '</span>' +
                                     '<button class="quantity-btn" onclick="updateQuantity(' + item.product.id + ', 1)">+</button>' +
+                                    '<button class="remove-btn" onclick="removeFromCart(' + item.product.id + ')">移除</button>' +
                                 '</div>' +
                             '</div>' +
                         '</div>';
@@ -487,6 +507,10 @@
         function checkout() {
             if (cart.length === 0) {
                 alert('購物車是空的！');
+                return;
+            }
+            
+            if (!confirm('確定要結帳嗎？')) {
                 return;
             }
             
